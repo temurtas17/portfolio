@@ -1,0 +1,126 @@
+---
+import { projectPeriod, slugOf, type Project } from '../lib/content';
+import { projectUrl, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+
+const { lang, projects } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ol class="projects">
+  {
+    projects.map((p) => (
+      <li>
+        <a class="row" href={projectUrl(lang, slugOf(p.id))}>
+          <span class="year label">{projectPeriod(p, t('project.present'))}</span>
+          <span class="body">
+            <span class="title">
+              {p.data.shortTitle ?? p.data.title}
+              {p.data.status === 'in-progress' && <span class="badge">{t('status.in-progress')}</span>}
+              {p.data.award && (
+                <span class="award" title={p.data.award}>
+                  ★<span class="sr-only">{p.data.award}</span>
+                </span>
+              )}
+            </span>
+            <span class="summary">{p.data.summary}</span>
+            <span class="meta label">{p.data.client ?? t('project.personal')}</span>
+          </span>
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.5rem;
+    text-decoration: none;
+  }
+
+  .row:hover {
+    color: inherit;
+  }
+
+  .year {
+    padding-top: 0.45rem;
+  }
+
+  .body {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .row:hover .title {
+    color: var(--accent);
+  }
+
+  .award {
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .summary {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .meta {
+    margin-top: 0.2rem;
+  }
+
+  .arrow {
+    padding-top: 0.2rem;
+    font-size: 1.25rem;
+    color: var(--muted);
+    transition: transform 0.2s ease, color 0.2s;
+  }
+
+  .row:hover .arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .year {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+  }
+</style>

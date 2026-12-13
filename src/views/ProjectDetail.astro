@@ -1,0 +1,156 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { projectPeriod, slugOf, type Project } from '../lib/content';
+import { otherLang, projectUrl, routes, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(project);
+const d = project.data;
+const slug = slugOf(project.id);
+
+const other = otherLang(lang);
+const hasTranslation = (await getCollection('projects')).some((p) => p.id === `${other}/${slug}`);
+const alternate = hasTranslation ? projectUrl(other, slug) : routes.projects[other];
+---
+
+<Base lang={lang} title={d.shortTitle ?? d.title} description={d.summary} alternate={alternate} ogType="article">
+  <article class="container">
+    <a class="back" href={routes.projects[lang]}>← {t('project.back')}</a>
+
+    <header>
+      {d.shortTitle && <p class="label">{d.shortTitle}</p>}
+      <h1 class="page-title">{d.title}</h1>
+      <p class="page-intro">{d.summary}</p>
+      {
+        (d.award || d.status === 'in-progress') && (
+          <p class="flags">
+            {d.status === 'in-progress' && <span class="badge">{t('status.in-progress')}</span>}
+            {d.award && <span class="badge">★ {d.award}</span>}
+          </p>
+        )
+      }
+    </header>
+
+    <dl class="facts">
+      {
+        d.client && (
+          <div>
+            <dt class="label">{t('project.client')}</dt>
+            <dd>{d.client}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt class="label">{t('project.role')}</dt>
+        <dd>{d.role}</dd>
+      </div>
+      <div>
+        <dt class="label">{t('project.period')}</dt>
+        <dd>{projectPeriod(project, t('project.present'))}</dd>
+      </div>
+      {
+        (d.liveUrl || d.sourceUrl) && (
+          <div>
+            <dt class="label">{t('project.links')}</dt>
+            <dd class="links">
+              {d.liveUrl && (
+                <a href={d.liveUrl} target="_blank" rel="noopener">
+                  {t('project.live')} ↗
+                </a>
+              )}
+              {d.sourceUrl && (
+                <a href={d.sourceUrl} target="_blank" rel="noopener">
+                  {t('project.source')} ↗
+                </a>
+              )}
+            </dd>
+          </div>
+        )
+      }
+      <div class="stack">
+        <dt class="label">{t('project.stack')}</dt>
+        <dd>
+          <ul class="tags">
+            {d.stack.map((s) => <li>{s}</li>)}
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-top: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .back {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  header {
+    margin-top: 2rem;
+  }
+
+  header .label {
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+
+  .flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 2.5rem 0 0;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .facts .stack {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    margin-bottom: 0.3rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .stack .tags {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .prose {
+    margin-top: 1rem;
+  }
+</style>

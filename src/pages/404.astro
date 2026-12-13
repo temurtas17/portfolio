@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+---
+
+<Base lang="tr" title={ui.tr['notFound.title']} alternate="/en/">
+  <div class="container wrap">
+    <p class="label">404</p>
+    <h1 class="page-title">{ui.tr['notFound.title']}</h1>
+    <p class="page-intro">{ui.tr['notFound.text']}</p>
+    <p class="page-intro en" lang="en">{ui.en['notFound.text']}</p>
+    <p class="links">
+      <a href="/">{ui.tr['notFound.home']}</a>
+      <a href="/en/" lang="en">{ui.en['notFound.home']}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    padding-top: clamp(3rem, 10vw, 7rem);
+  }
+
+  .label {
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+
+  .en {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+</style>

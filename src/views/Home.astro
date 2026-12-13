@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { getPosts, getProjects, slugOf } from '../lib/content';
+import { formatDate, otherLang, postUrl, routes, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = (await getProjects(lang)).filter((p) => p.data.featured);
+const posts = (await getPosts(lang)).slice(0, 3);
+---
+
+<Base lang={lang} alternate={routes.home[otherLang(lang)]}>
+  <section class="hero container">
+    <p class="label">{profile.role[lang]} · {profile.location[lang]}</p>
+    <h1>
+      <span class="greet">{profile.greeting[lang]}</span>
+      {profile.headline[lang]}
+    </h1>
+    <p class="intro">{profile.intro[lang]}</p>
+    <ul class="facts">
+      {profile.facts[lang].map((f) => <li>{f}</li>)}
+    </ul>
+    <ul class="cta">
+      <li><a class="primary" href="#contact">{t('contact.title')}</a></li>
+      {
+        profile.links.map((l) => (
+          <li>
+            <a href={l.href} rel="me noopener" target="_blank">
+              {l.label} ↗
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="selected-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="label" id="selected-title">{t('home.selected')}</h2>
+        <a href={routes.projects[lang]}>{t('home.allProjects')} →</a>
+      </div>
+      <ProjectList lang={lang} projects={featured} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="label" id="experience-title">{t('home.experience')}</h2>
+        <a href={routes.about[lang]}>{t('home.moreAbout')} →</a>
+      </div>
+      <ol class="jobs">
+        {
+          profile.experience.map((job) => (
+            <li>
+              <span class="label">{job.period[lang]}</span>
+              <span>
+                <strong>{job.role[lang]}</strong>
+                <span class="company">{job.company}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section" aria-labelledby="posts-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="label" id="posts-title">
+              {t('home.latestPosts')}
+            </h2>
+            <a href={routes.blog[lang]}>{t('nav.blog')} →</a>
+          </div>
+          <ol class="jobs">
+            {posts.map((post) => (
+              <li>
+                <time class="label" datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate, lang)}
+                </time>
+                <a href={postUrl(lang, slugOf(post.id))}>{post.data.title}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <Contact lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(2.5rem, 9vw, 6rem);
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.1rem, 6.2vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 450;
+  }
+
+  .greet {
+    display: block;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .intro {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    max-width: 38rem;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .facts li::before {
+    content: '— ';
+    color: var(--accent);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+
+  .cta a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .cta a:hover {
+    color: var(--accent);
+  }
+
+  .cta .primary {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .cta .primary:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .jobs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jobs li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding-block: 1rem;
+  }
+
+  .jobs li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .jobs strong {
+    font-weight: 600;
+  }
+
+  .company {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 40rem) {
+    .jobs li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

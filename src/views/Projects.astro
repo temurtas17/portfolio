@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects } from '../lib/content';
+import { otherLang, routes, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+
+<Base lang={lang} title={t('projects.title')} description={t('projects.intro')} alternate={routes.projects[otherLang(lang)]}>
+  <div class="container head">
+    <h1 class="page-title">{t('projects.title')}</h1>
+    <p class="page-intro">{t('projects.intro')}</p>
+  </div>
+  <div class="container list">
+    <ProjectList lang={lang} projects={projects} />
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(2rem, 7vw, 4.5rem);
+  }
+
+  .list {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

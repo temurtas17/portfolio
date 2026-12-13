@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { slugOf, type Post } from '../lib/content';
+import { formatDate, otherLang, postUrl, routes, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+
+const { lang, post } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+const slug = slugOf(post.id);
+
+const other = otherLang(lang);
+const hasTranslation = (await getCollection('blog')).some((p) => p.id === `${other}/${slug}` && !p.data.draft);
+const alternate = hasTranslation ? postUrl(other, slug) : routes.blog[other];
+---
+
+<Base lang={lang} title={post.data.title} description={post.data.description} alternate={alternate} ogType="article">
+  <article class="container">
+    <a class="back" href={routes.blog[lang]}>← {t('blog.back')}</a>
+    <header>
+      <time class="label" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+      <h1 class="page-title">{post.data.title}</h1>
+      <p class="page-intro">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-top: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .back {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  header {
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  header time {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose {
+    margin-top: 2rem;
+  }
+</style>
