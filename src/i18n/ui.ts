@@ -61,8 +61,6 @@ export const ui = {
     'notFound.title': 'Sayfa bulunamadı',
     'notFound.text': 'Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.',
     'notFound.home': 'Ana sayfaya dön',
-
-    'footer.built': 'Astro ile yapıldı, GitHub Pages’te yayında.',
   },
   en: {
     'nav.projects': 'Projects',
@@ -111,8 +109,6 @@ export const ui = {
     'notFound.title': 'Page not found',
     'notFound.text': 'The page you are looking for may have moved or never existed.',
     'notFound.home': 'Back to home',
-
-    'footer.built': 'Built with Astro, hosted on GitHub Pages.',
   },
 } as const;
 
