@@ -1,6 +1,6 @@
 ---
 title: Zigsum
-summary: A puzzle game for iOS and Android where you solve arithmetic puzzles by drawing a path through numbers. The first game from Temurtas Games.
+summary: A puzzle game for iOS and Android where you solve arithmetic puzzles by drawing a path through numbers. The first game from Temurtas Studios.
 role: Design & development
 start: '2026'
 status: in-progress
@@ -11,7 +11,7 @@ order: 4
 
 ## Overview
 
-Zigsum is the first mobile game I am building as Temurtas Games. Starting from a number, you draw a path with your finger; each cell you enter applies its operation (+, −, ×, ÷) to your number, and you must land on the target exactly. The game is getting ready to launch on the App Store and Google Play in Turkish and English.
+Zigsum is the first mobile game I am building as Temurtas Studios. Starting from a number, you draw a path with your finger; each cell you enter applies its operation (+, −, ×, ÷) to your number, and you must land on the target exactly. The game is getting ready to launch on the App Store and Google Play in Turkish and English.
 
 ## Modes
 

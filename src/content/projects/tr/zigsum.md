@@ -1,6 +1,6 @@
 ---
 title: Zigsum
-summary: Sayıları birleştiren bir yol çizerek aritmetik bulmacaları çözdüğünüz, iOS ve Android için bulmaca oyunu. Temurtas Games’in ilk oyunu.
+summary: Sayıları birleştiren bir yol çizerek aritmetik bulmacaları çözdüğünüz, iOS ve Android için bulmaca oyunu. Temurtas Studios’un ilk oyunu.
 role: Tasarım ve geliştirme
 start: '2026'
 status: in-progress
@@ -11,7 +11,7 @@ order: 4
 
 ## Genel bakış
 
-Zigsum, Temurtas Games adıyla geliştirdiğim ilk mobil oyun. Başlangıç sayısından parmağınızla bir yol çiziyorsunuz; girdiğiniz her hücredeki işlem (+, −, ×, ÷) sayınıza uygulanıyor ve hedefe tam hedef sayıyla ulaşmanız gerekiyor. Oyun Türkçe ve İngilizce olarak App Store ve Google Play’de yayınlanmaya hazırlanıyor.
+Zigsum, Temurtas Studios adıyla geliştirdiğim ilk mobil oyun. Başlangıç sayısından parmağınızla bir yol çiziyorsunuz; girdiğiniz her hücredeki işlem (+, −, ×, ÷) sayınıza uygulanıyor ve hedefe tam hedef sayıyla ulaşmanız gerekiyor. Oyun Türkçe ve İngilizce olarak App Store ve Google Play’de yayınlanmaya hazırlanıyor.
 
 ## Modlar
 

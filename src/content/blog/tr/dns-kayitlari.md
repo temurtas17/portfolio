@@ -12,7 +12,7 @@ Tarayıcıya `temurtas.net` yazınca tarayıcı önce DNS'e sorar: "bu ismin adr
 Terimler:
 
 - **`@`**: kök alan adının kendisi, yani `temurtas.net`.
-- **`www`, `games`**: alt alan adları (`www.temurtas.net`, `games.temurtas.net`).
+- **`www`, `apps`**: alt alan adları (`www.temurtas.net`, `apps.temurtas.net`).
 - **Yetkili sunucu (NS):** rehberin asıl tutulduğu yer. Benimki Namecheap'in sunucuları. DNS'i başka bir yere (ör. Cloudflare) taşımak, NS kayıtlarını değiştirmek demek.
 - **TTL:** bir cevabın önbellekte kaç saniye tutulacağı.
 
@@ -79,7 +79,7 @@ GitHub Pages'e yönlendirilmiş bir wildcard ise tehlikeli. `herhangibirsey.temu
 Korunmak için:
 
 - Wildcard'ı GitHub'a yönlendirme; her alt alan adını ayrı ve açık bir kayıtla tanımla.
-- Alan adını GitHub hesabında **doğrula**. Doğrulanmış alan adına ve onun bir alt seviyesindeki adlara (ör. `games.temurtas.net`) yalnızca benim repolarım yayın yapabilir. Daha derin seviyeler (`a.b.temurtas.net`) bu korumanın dışında.
+- Alan adını GitHub hesabında **doğrula**. Doğrulanmış alan adına ve onun bir alt seviyesindeki adlara (ör. `apps.temurtas.net`) yalnızca benim repolarım yayın yapabilir. Daha derin seviyeler (`a.b.temurtas.net`) bu korumanın dışında.
 - Bir Pages sitesini silersem ona işaret eden DNS kaydını da sil. Sahipsiz kalan kayıt aynı riski taşır.
 
 ## Değişiklikler neden hemen görünmüyor?

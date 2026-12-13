@@ -15,8 +15,8 @@ export const profile = {
 
   /** Ana sayfadaki kısa tanıtım (meta açıklaması olarak da kullanılır). */
   lede: {
-    tr: 'Kamu kurumları için büyük ölçekli coğrafi bilgi sistemleri geliştiren bir full stack yazılım geliştiriciyim. Angular, Node.js ve PostgreSQL ile çalışıyorum; iş dışında Temurtas Games adıyla mobil oyunlar yapıyorum.',
-    en: 'I am a full stack developer building large-scale geographic information systems for public institutions in Türkiye. I work with Angular, Node.js and PostgreSQL, and make mobile games as Temurtas Games on the side.',
+    tr: 'Kamu kurumları için büyük ölçekli coğrafi bilgi sistemleri geliştiren bir full stack yazılım geliştiriciyim. Angular, Node.js ve PostgreSQL ile çalışıyorum; iş dışında Temurtas Studios adıyla mobil oyunlar yapıyorum.',
+    en: 'I am a full stack developer building large-scale geographic information systems for public institutions in Türkiye. I work with Angular, Node.js and PostgreSQL, and make mobile games as Temurtas Studios on the side.',
   } as Localized,
 
   /** Ana sayfa başlığı ve altındaki paragraf. */
@@ -26,8 +26,8 @@ export const profile = {
     en: 'I build map-based software for public institutions.',
   } as Localized,
   intro: {
-    tr: 'Ankara’da ANKAGEO’da full stack geliştiriciyim. Angular, Node.js ve PostgreSQL ile Karayolları’ndan Milli Eğitim Bakanlığı’na büyük ölçekli coğrafi bilgi sistemleri üzerinde çalışıyorum. İş dışında Temurtas Games adıyla mobil bulmaca oyunları yapıyorum.',
-    en: 'I am a full stack developer at ANKAGEO in Ankara. With Angular, Node.js and PostgreSQL I work on large-scale geographic information systems for institutions such as the General Directorate of Highways and the Ministry of National Education. On the side, I make mobile puzzle games as Temurtas Games.',
+    tr: 'Ankara’da ANKAGEO’da full stack geliştiriciyim. Angular, Node.js ve PostgreSQL ile Karayolları’ndan Milli Eğitim Bakanlığı’na büyük ölçekli coğrafi bilgi sistemleri üzerinde çalışıyorum. İş dışında Temurtas Studios adıyla mobil bulmaca oyunları yapıyorum.',
+    en: 'I am a full stack developer at ANKAGEO in Ankara. With Angular, Node.js and PostgreSQL I work on large-scale geographic information systems for institutions such as the General Directorate of Highways and the Ministry of National Education. On the side, I make mobile puzzle games as Temurtas Studios.',
   } as Localized,
   facts: {
     tr: ['3+ yıl full stack deneyim', 'İTÜ Bilgisayar Mühendisliği', 'Kamu Bilişim Zirvesi Başarı Ödülü (GTBYS)'],
@@ -39,12 +39,12 @@ export const profile = {
     tr: [
       'İstanbul Teknik Üniversitesi Bilgisayar Mühendisliği bölümünden mezun oldum ve Kasım 2023’ten beri Ankara’da ANKAGEO’da full stack yazılım geliştirici olarak çalışıyorum.',
       'İşimin büyük kısmı kamu kurumlarına yönelik coğrafi bilgi sistemleri (CBS): Angular ile harita tabanlı arayüzler, Node.js ve PostgreSQL ile bu arayüzleri besleyen servisler. Karayolları Genel Müdürlüğü için geliştirilen ve Kamu Bilişim Zirvesi’nde Başarı Ödülü alan GTBYS projesinde iki yıldır geliştirici olarak yer alıyorum.',
-      'İş dışında Temurtas Games adıyla iOS ve Android için bulmaca oyunları geliştiriyorum; yapay zekâ ve makine öğrenmesi de şu sıralar öğrendiğim konular arasında.',
+      'İş dışında Temurtas Studios adıyla iOS ve Android için bulmaca oyunları geliştiriyorum; yapay zekâ ve makine öğrenmesi de şu sıralar öğrendiğim konular arasında.',
     ],
     en: [
       'I graduated in Computer Engineering from Istanbul Technical University, and since November 2023 I have been working as a full stack developer at ANKAGEO in Ankara.',
       'Most of my work is geographic information systems (GIS) for public institutions: map-based interfaces in Angular and the Node.js and PostgreSQL services behind them. For the past two years I have been a developer on GTBYS, a system built for the General Directorate of Highways that received an Achievement Award at the Public IT Summit (Kamu Bilişim Zirvesi).',
-      'Outside of work I build puzzle games for iOS and Android as Temurtas Games, and I am currently learning more about AI and machine learning.',
+      'Outside of work I build puzzle games for iOS and Android as Temurtas Studios, and I am currently learning more about AI and machine learning.',
     ],
   } as Localized<string[]>,
 

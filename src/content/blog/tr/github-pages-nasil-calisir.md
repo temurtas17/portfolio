@@ -131,7 +131,7 @@ Pratikte:
 | Proje sitesi (her repo için 1) | Herhangi bir repo, ör. `portfolio` | `kullaniciadi.github.io/portfolio` |
 | Özel alan adlı site | Yukarıdakilerden biri + custom domain | `temurtas.net` |
 
-Bu site bir proje sitesi + özel alan adı. İleride `games.temurtas.net` için ayrı bir repo açılacak; her repo kendi sitesini yayınladığı için birbirine karışmazlar.
+Bu site bir proje sitesi + özel alan adı. İleride `apps.temurtas.net` için ayrı bir repo açılacak; her repo kendi sitesini yayınladığı için birbirine karışmazlar.
 
 ## Sınırlar
 

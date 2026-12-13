@@ -44,12 +44,12 @@ GitHub'ın elinde bir eşleme tablosu var. Tablo her reponun **Custom domain** a
 
 ```
 temurtas.net         → temurtas17/portfolio
-games.temurtas.net   → temurtas17/games   (ileride)
+apps.temurtas.net    → temurtas17/apps    (ileride)
 ```
 
 Milyonlarca Pages sitesi aynı dört IP'yi paylaşıyor ve hepsi bu yolla ayrılıyor. Benzetmesi: IP binanın adresi, `Host` daire numarası. Buna **sanal sunucu (virtual hosting)** deniyor. VPS'te Caddy ya da Nginx de tek IP'de birden fazla siteyi aynı yöntemle sunuyor.
 
-Bu yüzden `games.temurtas.net` için de aynı GitHub adresine işaret eden bir CNAME yeterli olacak: DNS ikisini aynı binaya getirir, `Host` başlığı doğru daireyi seçer.
+Bu yüzden `apps.temurtas.net` için de aynı GitHub adresine işaret eden bir CNAME yeterli olacak: DNS ikisini aynı binaya getirir, `Host` başlığı doğru daireyi seçer.
 
 ## 5. Önbellek
 
