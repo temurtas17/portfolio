@@ -35,7 +35,7 @@ GitHub Pages, Cloudflare, Netlify ve Vercel aynı işi yapıyor: repoyu bağla �
 - Kod zaten GitHub'da; ek hesap ya da ek panel yok.
 - DNS Namecheap'te kalabiliyor, e-posta yönlendirmesi bozulmuyor.
 - Portfolyo ve blog için sınırlar fazlasıyla yeterli; içerik ticari değil.
-- Uygulamaların gizlilik ve destek sayfaları (`apps.temurtas.net`) da aynı yerde durabilir.
+- Uygulamaların gizlilik ve destek sayfaları (`apps.temurtas.net`) da aynı yerde duruyor.
 
 ## Ne zaman başka yere geçerim?
 

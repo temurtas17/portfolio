@@ -56,7 +56,7 @@ const alternate = hasTranslation ? projectUrl(other, slug) : routes.projects[oth
         <dd>{projectPeriod(project, t('project.present'))}</dd>
       </div>
       {
-        (d.liveUrl || d.sourceUrl) && (
+        (d.liveUrl || d.sourceUrl || d.links.length > 0) && (
           <div>
             <dt class="label">{t('project.links')}</dt>
             <dd class="links">
@@ -70,6 +70,11 @@ const alternate = hasTranslation ? projectUrl(other, slug) : routes.projects[oth
                   {t('project.source')} ↗
                 </a>
               )}
+              {d.links.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener">
+                  {l.label} ↗
+                </a>
+              ))}
             </dd>
           </div>
         )

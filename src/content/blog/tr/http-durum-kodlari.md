@@ -75,7 +75,7 @@ HTTP/1.1'de kodun yanında bir açıklama da gelir (`HTTP/1.1 404 Not Found`). H
 | `GET https://temurtas.net/projeler` | 301 → `https://temurtas.net/projeler/` | Klasör adresinin sonuna `/` ekleniyor |
 | `POST https://temurtas.net/` | 405 | Statik sitede POST'u işleyecek kod yok |
 | Aynı sayfa, ETag ile yeniden | 304 | Sayfa değişmemiş |
-| `GET https://apps.temurtas.net/` | Kod yok | DNS kaydı henüz yok; istek sunucuya hiç ulaşmıyor. curl bu durumda `000` yazıyor |
+| `GET https://yok.temurtas.net/` | Kod yok | Böyle bir DNS kaydı yok; istek sunucuya hiç ulaşmıyor. curl bu durumda `000` yazıyor |
 
 Son satır önemli bir ayrım: **durum kodu ancak bir sunucuya ulaşılınca gelir.** DNS çözülemezse, bağlantı kurulamazsa ya da sertifika hatalıysa ortada bir HTTP kodu yoktur; tarayıcı kendi hata sayfasını gösterir.
 

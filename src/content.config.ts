@@ -18,6 +18,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     liveUrl: z.url().optional(),
     sourceUrl: z.url().optional(),
+    // Ek bağlantılar (ör. uygulamanın gizlilik ve destek sayfaları); etiket dosyanın dilinde yazılır.
+    links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
     featured: z.boolean().default(false),
     order: z.number(),
   }),

@@ -6,6 +6,13 @@ start: '2026'
 status: in-progress
 stack: [React Native, Expo, TypeScript, Expo Router, SVG]
 featured: true
+links:
+  - label: Uygulama sayfası
+    href: https://apps.temurtas.net/zigsum/
+  - label: Gizlilik
+    href: https://apps.temurtas.net/zigsum/gizlilik/
+  - label: Destek
+    href: https://apps.temurtas.net/zigsum/destek/
 order: 4
 ---
 

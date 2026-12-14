@@ -14,6 +14,7 @@ const year = new Date().getFullYear();
   <div class="container inner">
     <p>© {year} {profile.name}</p>
     <ul>
+      <li><a href={lang === 'tr' ? 'https://apps.temurtas.net/' : 'https://apps.temurtas.net/en/'}>{lang === 'tr' ? 'Uygulamalar' : 'Apps'}</a></li>
       <li><a href={`mailto:${profile.email}`}>{lang === 'tr' ? 'E-posta' : 'Email'}</a></li>
       {
         profile.links.map((l) => (
